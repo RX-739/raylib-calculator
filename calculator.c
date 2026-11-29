@@ -149,6 +149,9 @@ void CalculatorClear(void) {
     displayMessage[0] = '\0';
 
     digitCount = 0;
+
+    hasDecimal = false;
+    decimalMultiplier = 0.1;
 }
 
 
