@@ -4,10 +4,13 @@
 
 void CalculatorInputDigit(int digit);
 void CalculatorSetOperator(char op);
+void CalculatorDecimal(void);
+void CalculatorPercent(void);
+void CalculatorPositiveNegative(void);
 double CalculatorGetDisplayNumber(void);
 void CalculatorCalculate(void);
 void CalculatorClear(void);
-void CalculareDelete(void);
+void CalculatorDelete(void);
 const char *CalculatorGetDisplayText(void);
 
 #endif

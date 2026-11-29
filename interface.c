@@ -33,9 +33,11 @@ void HandleMouseInput(void) {
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonPlusMinus)) {
             printf("±\n");
+            CalculatorPositiveNegative();
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonPercent)) {
             printf("%%\n");
+            CalculatorPercent();
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonDivide)) {
             printf("÷\n");
@@ -135,9 +137,11 @@ void HandleMouseInput(void) {
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonDecimal)) {
             printf(".\n");
+            CalculatorDecimal();
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonDEL)) {
             printf("DEL\n");
+            CalculatorDelete();
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonEquals)) {
             printf("=\n");
