@@ -16,6 +16,57 @@ Before building this project, you'll need:
 - Git
 
 ## Instalation
+### Windows
+The easiest way to install Raylib on MacOS is through MSYS2, but not required.
+
+1. Install [MSYS2](https://www.msys2.org/)
+2. Instal it using the default installation location. 
+3. Open the MSYS2 UCRT64 from the Start menu.
+
+4. Update MSYS2 
+Run:
+```bash
+pacman -Syu
+```
+
+5. When or if prompted to close the terminal. Reopen MSYS2 UCRT64 and run:
+```bash
+pacman -Su
+```
+
+6. Install Raylib and dependencies
+Run: 
+```bash
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-raylib mingw-w64-ucrt-x86_64-pkgconf make git
+```
+7. Verify the installation
+Run:
+```bash
+pkg-config --modversion raylib
+```
+If a version number appears, Raylib is installed and discoverable
+
+8. Clone the repository:
+```bash
+git clone https://github.com/RX-739/raylib-calculator.git
+```
+And enter the directory:
+```bash
+cd raylib-calculator
+```
+
+9. Compile the calculator:
+```bash
+gcc main.c interface.c calculator.c -o calculator.exe $(pkg-config --cflags --libs raylib)
+```
+
+10. Run the calculator:
+```bash
+./calculator.exe
+```
+
+Enjoy!
+
 ### MacOS
 The easiest way to install Raylib on MacOS is through Homebrew.
 
@@ -31,6 +82,8 @@ brew install raylib pkg-config
 ```bash
 pkg-config --modversion raylib
 ```
+
+(Building and Running is at the bottom)
 
 ### Linux (Debian/Ubuntu)
 1. Install development dependencies
@@ -65,13 +118,15 @@ pkg-config --modverion raylib
 ```
 If a version number appears, Raylib is installed and discoverable
 
-## Building and Running 
+## Building and Running (For MacOS and Linux)
 1. Clone this repository 
 ```bash
-git clone REPOSITORY_URL
+git clone https://github.com/raysan5/raylib.git
+```
+And enter the directory:
+```bash
 cd raylib-calculator
 ```
-Replace "REPOSITORY_URL" with this repository's GitHub URL.
 
 2. Build and run
 ```bash
@@ -85,4 +140,4 @@ To run an already compiled executable:
 ```bash
 ./calculator
 ```
-And your done. Enjoy.
+Enjoy!
