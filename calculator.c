@@ -135,6 +135,8 @@ void CalculatorDelete(void){
 
     if (currentNumber == 0){
         currentNumber = 0.0;
+        hasDecimal = false;
+        decimalMultiplier = 0.1;
     }
 
 

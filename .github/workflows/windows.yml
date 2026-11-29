@@ -32,8 +32,14 @@ jobs:
           gcc main.c interface.c calculator.c -o calculator.exe \
             $(pkg-config --cflags --libs raylib)
 
+      - name: Package executable and DLLs
+        run: |
+          mkdir -p release
+          cp calculator.exe release/
+          cp /ucrt64/bin/*.dll release/
+
       - name: Upload Windows executable
         uses: actions/upload-artifact@v4
         with:
           name: Calculator-Windows
-          path: calculator.exe
+          path: release/
