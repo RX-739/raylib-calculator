@@ -39,9 +39,17 @@ void HandleMouseInput(void) {
             printf("%%\n");
             CalculatorPercent();
     }
+        if ((IsKeyPressed(KEY_FIVE) && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) || GetCharPressed() == '%') {
+                printf("Key%%\n");
+                CalculatorPercent();
+    }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonDivide)) {
             printf("÷\n");
             CalculatorSetOperator('/');
+    }
+    if (IsKeyPressed(KEY_SLASH) && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))){
+                printf("Key/\n");
+                CalculatorSetOperator('/');
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, button7)) {
             printf("7\n");
@@ -55,7 +63,7 @@ void HandleMouseInput(void) {
             printf("8\n");
             CalculatorInputDigit(8);
     }
-    if (IsKeyPressed(KEY_EIGHT)){
+    if (IsKeyPressed(KEY_EIGHT) && !(IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))){
         printf("Key8\n");
         CalculatorInputDigit(8);
     }
@@ -71,6 +79,11 @@ void HandleMouseInput(void) {
             printf("x\n");
             CalculatorSetOperator('*');
     }
+    // Detect '*' via Shift+8 or direct character input
+    if ((IsKeyPressed(KEY_EIGHT) && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))) || GetCharPressed() == '*') {
+                printf("Key*\n");
+                CalculatorSetOperator('*');
+    }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, button4)) {
             printf("4\n");
             CalculatorInputDigit(4);
@@ -79,11 +92,11 @@ void HandleMouseInput(void) {
         printf("Key4\n");
         CalculatorInputDigit(4);
     }
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, button5)) {
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, button5)) {
             printf("5\n");
             CalculatorInputDigit(5);
     }
-    if (IsKeyPressed(KEY_FIVE)){
+        if (IsKeyPressed(KEY_FIVE) && !(IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))){
         printf("Key5\n");
         CalculatorInputDigit(5);
     }
@@ -98,6 +111,10 @@ void HandleMouseInput(void) {
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonMinus)) {
             printf("-\n");
             CalculatorSetOperator('-');
+    }
+    if (IsKeyPressed(KEY_MINUS) && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))){
+                printf("Key-\n");
+                CalculatorSetOperator('-');
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, button1)) {
             printf("1\n");
@@ -127,6 +144,10 @@ void HandleMouseInput(void) {
             printf("+\n");
             CalculatorSetOperator('+');
     }
+    if (IsKeyPressed(KEY_EQUAL) && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))){
+                printf("Key+\n");
+                CalculatorSetOperator('+');
+    }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, button0)) {
             printf("0\n");
             CalculatorInputDigit(0);
@@ -139,13 +160,25 @@ void HandleMouseInput(void) {
             printf(".\n");
             CalculatorDecimal();
     }
+    if (IsKeyPressed(KEY_PERIOD) && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))){
+                printf("Key.\n");
+                CalculatorSetOperator('.');
+    }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonDEL)) {
             printf("DEL\n");
             CalculatorDelete();
     }
+    if (IsKeyPressed(KEY_BACKSPACE)){
+                printf("KeyBackspace\n");
+                CalculatorDelete();
+    }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonEquals)) {
             printf("=\n");
             CalculatorCalculate();
+    }
+    if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)){
+                printf("KeyEnter\n");
+                CalculatorCalculate();
     }
 }
 
