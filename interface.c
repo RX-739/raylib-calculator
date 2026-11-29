@@ -160,9 +160,9 @@ void HandleMouseInput(void) {
             printf(".\n");
             CalculatorDecimal();
     }
-    if (IsKeyPressed(KEY_PERIOD) && (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))){
+    if (IsKeyPressed(KEY_PERIOD)){
                 printf("Key.\n");
-                CalculatorSetOperator('.');
+                CalculatorDecimal();
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonDEL)) {
             printf("DEL\n");

@@ -7,7 +7,9 @@ static double currentNumber = 0.0;
 static double secondaryNumber = 0.0;
 static char currentOperator = '\0';
 static bool hasDecimal = false;
+static bool startNewNumber = false;
 static double decimalMultiplier = 0.1;
+static int decimalDigits = 0;
 static double result;
 static char displayMessage[32] = "";
 static int digitCount = 0;
@@ -17,11 +19,20 @@ void CalculatorInputDigit(int digit){
 
     displayMessage[0] = '\0';
 
+    if (startNewNumber){
+        currentNumber = 0.0;
+        hasDecimal = false;
+        decimalDigits = 0;
+        startNewNumber = false;
+    }
+
     if (hasDecimal == true) {
 
-        currentNumber += digit * decimalMultiplier;
-
-        decimalMultiplier *= 0.1;
+        
+        decimalDigits++;
+        
+        currentNumber += digit * pow(10.0, -decimalDigits);
+        
 
     } else {
 
@@ -89,11 +100,11 @@ void CalculatorCalculate(void){
 
 void CalculatorDecimal(void){
 
-    if (hasDecimal == false){
+    if (!hasDecimal){
 
         hasDecimal = true;
         
-        decimalMultiplier = 0.1;
+        decimalDigits = 0;
 
     }
 
@@ -107,7 +118,13 @@ const char *CalculatorGetDisplayText(void){
 
     static char numberText[64];
 
-    snprintf(numberText, sizeof(numberText), "%.10g", currentNumber);
+    if(hasDecimal && decimalDigits == 0){
+        snprintf(numberText, sizeof(numberText), "%.0f.", currentNumber);
+    }
+    else {
+        snprintf(numberText, sizeof(numberText), "%.10g", currentNumber);
+    }
+
 
     return numberText;
 }
@@ -122,21 +139,39 @@ void CalculatorPercent(void){
     
     currentNumber = currentNumber / 100;
 
+    hasDecimal = true;
+    decimalDigits += 2;
+
+    // startNewNumber = true; if you want it to be another number after and deletes the decimal
+
 }
 
 void CalculatorDelete(void){
+
     displayMessage[0] = '\0';
 
-    if (currentNumber != 0) {
+    if (hasDecimal){
 
-        currentNumber = trunc(currentNumber / 10);
+        if (decimalDigits > 0){
 
+            double scale = pow(10.0, decimalDigits - 1);   
+
+            currentNumber = round(currentNumber * scale) / scale;
+
+            decimalDigits--;
+
+            if (currentNumber == 0.0){
+                decimalDigits = 0;
+                hasDecimal = false;
+            }
+
+        }
+        else {
+            hasDecimal = false;
+        }
     }
-
-    if (currentNumber == 0){
-        currentNumber = 0.0;
-        hasDecimal = false;
-        decimalMultiplier = 0.1;
+    else {
+        currentNumber = trunc(currentNumber / 10.0);
     }
 
 
@@ -154,6 +189,8 @@ void CalculatorClear(void) {
 
     hasDecimal = false;
     decimalMultiplier = 0.1;
+
+    startNewNumber = true;
 }
 
 
