@@ -29,6 +29,7 @@ void HandleMouseInput(void) {
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonAC)) {
             printf("AC\n");
+            CalculatorClear();
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonPlusMinus)) {
             printf("±\n");
@@ -140,14 +141,22 @@ void HandleMouseInput(void) {
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonEquals)) {
             printf("=\n");
-            CalculatorSetOperator('=');
+            CalculatorCalculate();
     }
 }
 
 void DrawCalculator(void) {
         Rectangle display = {67.5f, 70, 665, 75};
-        DrawRectangleRec (display, DARKGRAY);
-        DrawText("0", 680, 85, 50, WHITE);
+
+        DrawRectangleRec(display, DARKGRAY);
+
+        const char *displayText = CalculatorGetDisplayText();
+
+        int textWidth = MeasureText(displayText, 50);
+
+        int textX = 67.5f + 665 - textWidth - 15;
+
+        DrawText(displayText, textX, 85, 50, WHITE);
         
         //AC, ±, %, ÷
         DrawRectangleRec (buttonAC, DARKGRAY);
