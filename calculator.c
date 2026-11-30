@@ -40,7 +40,7 @@ void CalculatorInputDigit(int digit){
 
     }
 
-    printf("Current number: %f\n", currentNumber);
+    // printf("Current number: %f\n", currentNumber); For debugging purposes only
 
 }
 
@@ -192,48 +192,3 @@ void CalculatorClear(void) {
 
     startNewNumber = true;
 }
-
-
-
-
-// int main(){
-
-//     char op;
-//     double num1;
-//     double num2;
-//     double resault;
-
-//     printf("\n Enter an operator (+ - * /): ");
-//     scanf("%c", &op);
-
-//     printf("Enter number 1: ");
-//     scanf("%lf", &num1);
-
-//     printf("Enter number 2: ");
-//     scanf("%lf", &num2);
-
-//     switch(op){
-//         case '+':
-//             resault = num1 + num2;
-//             printf("\nresault: %lf", resault);
-//             break;
-//         case '-':
-//             resault = num1 - num2;
-//             printf("\nresault: %lf", resault);
-//             break;
-//         case '*':
-//             resault = num1 * num2;
-//             printf("\nresault: %lf", resault);
-//             break;
-//         case '/':
-//             resault = num1 / num2;
-//             printf("\nresault: %.2lf", resault);
-//             break;
-        
-//         default:
-//             printf("%c is not valid", op);
-//     }
-
-
-//     return 0;
-// }
