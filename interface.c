@@ -31,9 +31,15 @@ void HandleMouseInput(void) {
             printf("AC\n");
             CalculatorClear();
     }
+    if (IsKeyPressed(KEY_ESCAPE)){
+        CalculatorClear();
+    }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonPlusMinus)) {
             printf("±\n");
             CalculatorPositiveNegative();
+    }
+    if (IsKeyPressed(KEY_F1)){
+        CalculatorPositiveNegative();
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonPercent)) {
             printf("%%\n");
