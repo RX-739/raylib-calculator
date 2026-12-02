@@ -15,6 +15,12 @@ static char displayMessage[32] = "";
 static int digitCount = 0;
 
 
+static double numbers[100];
+static char operators[100];
+static int numberCount = 0;
+static int operatorCount = 0;
+
+
 void CalculatorInputDigit(int digit){
 
     displayMessage[0] = '\0';
@@ -46,56 +52,125 @@ void CalculatorInputDigit(int digit){
 
 void CalculatorSetOperator(char op){
 
-    if (currentOperator != '\0'){
-        CalculatorCalculate();
+    // if (currentOperator != '\0' && !startNewNumber){
+    //     CalculatorCalculate();
+    // }
+
+    if (startNewNumber && operatorCount > 0){
+
+        operators[operatorCount - 1] = op;
+
     }
+    else {
 
-    secondaryNumber = currentNumber;
+        numbers[numberCount] = currentNumber;
+        numberCount++;
 
+        operators[operatorCount] = op;
+        operatorCount++;
+
+    }
 
     currentNumber = 0;
     digitCount = 0;
 
     hasDecimal = false;
     decimalMultiplier = 0.1;
+    decimalDigits = 0;
 
-    currentOperator = op;
-
+    startNewNumber = true;
 
 }
+
 
 double CalculatorGetDisplayNumber(void){
     return currentNumber;
 }
 
 void CalculatorCalculate(void){
-    switch (currentOperator) {
-        case '+':
-            currentNumber = secondaryNumber + currentNumber;
-            break;
-        case '-':
-            currentNumber = secondaryNumber - currentNumber;
-            break;
-        case '*':
-            currentNumber = secondaryNumber * currentNumber;
-            break;
-        case '/':
-            if (currentNumber == 0){
-                sprintf(displayMessage, "Undefined");
-                return;
+
+    // Pass 1: Multiplication and division
+    for (int i = 0; i < operatorCount; i++){
+
+        if (operators[i] == '*' || operators[i] == '/'){
+
+            if (operators[i] == '*'){
+                numbers[i] = numbers[i] * numbers[i + 1];
+            }
+            else if (operators[i] == '/'){
+
+                if (numbers[i + 1] == 0){
+                    sprintf(displayMessage, "Undefined");
+                    return;
+                }
+
+                numbers[i] = numbers[i] / numbers[i + 1];
             }
 
-            currentNumber = secondaryNumber / currentNumber;
-            break;
+            // Shift numbers
+            for (int j = i + 1; j < numberCount - 1; j++){
+                numbers[j] = numbers[j + 1];
+            }
+
+            // Shift operators
+            for (int j = i; j < operatorCount - 1; j++){
+                operators[j] = operators[j + 1];
+            }
+
+            numberCount--;
+            operatorCount--;
+            i--;
+        }
     }
 
-    currentOperator = '\0';
+    // Pass 2: Addition and subtraction
+    for (int i = 0; i < operatorCount; i++){
+
+        if (operators[i] == '+'){
+            numbers[i] = numbers[i] + numbers[i + 1];
+        }
+        else if (operators[i] == '-'){
+            numbers[i] = numbers[i] - numbers[i + 1];
+        }
+
+        // Shift numbers
+        for (int j = i + 1; j < numberCount - 1; j++){
+            numbers[j] = numbers[j + 1];
+        }
+
+        // Shift operators
+        for (int j = i; j < operatorCount - 1; j++){
+            operators[j] = operators[j + 1];
+        }
+
+        numberCount--;
+        operatorCount--;
+        i--;
+    }
+
+    // Save final answer
+    if (numberCount > 0){
+        currentNumber = numbers[0];
+    }
+
+    numberCount = 0;
+    operatorCount = 0;
 
     displayMessage[0] = '\0';
+}
 
+void CalculatorEquals(void){
 
+    if (operatorCount == 0){
+        return;
+    }
 
+    numbers[numberCount] = currentNumber;
+    numberCount++;
 
+    CalculatorCalculate();
+
+    startNewNumber = true;
 }
 
 void CalculatorDecimal(void){
@@ -189,6 +264,9 @@ void CalculatorClear(void) {
 
     hasDecimal = false;
     decimalMultiplier = 0.1;
+
+    numberCount = 0;
+    operatorCount = 0;
 
     startNewNumber = true;
 }

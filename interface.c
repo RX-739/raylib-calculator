@@ -3,6 +3,8 @@
 #include "interface.h"
 #include "calculator.h"
 
+
+
 static Rectangle buttonAC = {67.5f, 170, 155, 75};
 static Rectangle buttonPlusMinus = {237.5f, 170, 155, 75};
 static Rectangle buttonPercent = {407.5f, 170, 155, 75};
@@ -180,11 +182,11 @@ void HandleMouseInput(void) {
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && CheckCollisionPointRec(mousePosition, buttonEquals)) {
             //printf("=\n"); For debugging purposes only
-            CalculatorCalculate();
+            CalculatorEquals();
     }
     if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)){
                 //printf("KeyEnter\n"); For debugging purposes only
-                CalculatorCalculate();
+                CalculatorEquals();
     }
 }
 

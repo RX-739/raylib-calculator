@@ -12,5 +12,6 @@ void CalculatorCalculate(void);
 void CalculatorClear(void);
 void CalculatorDelete(void);
 const char *CalculatorGetDisplayText(void);
+void CalculatorEquals(void);
 
 #endif
