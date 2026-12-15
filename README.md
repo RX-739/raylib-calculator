@@ -118,10 +118,44 @@ pkg-config --modverion raylib
 ```
 If a version number appears, Raylib is installed and discoverable
 
+### Linux (Fedora)
+1. Install development dependencies
+Open your terminal and run
+```bash
+sudo dnf upgrade --refresh
+sudo dnf install gcc gcc-c++ make clang cmake git pkgconf-pkg-config glfw-devel mesa-libGL-devel libX11-devel libXcursor-devel libXrandr-devel libXinerama-devel libXi-devel
+```
+2. Download Raylib
+```bash
+git clone https://github.com/raysan5/raylib.git
+cd raylib
+```
+3. Configure the build
+```bash
+mkdir build
+cd build
+cmake -DBUILD_SHARED_LIBS=ON ..
+```
+4. Compile Raylib
+```bash
+make -j2
+```
+5. Install Raylib
+```bash
+sudo make install
+sudo ldconfig
+```
+6. Verify the installation
+```bash
+pkg-config --modverion raylib
+```
+If a version number appears, Raylib is installed and discoverable
+
+
 ## Building and Running (For MacOS and Linux)
 1. Clone this repository 
 ```bash
-git clone https://github.com/raysan5/raylib.git
+git clone https://github.com/RX-739/raylib-calculator.git
 ```
 And enter the directory:
 ```bash
