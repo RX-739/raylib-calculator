@@ -1,3 +1,4 @@
+# It works, I was just in the wrong directory 
 CC = clang
 CFLAGS = $(shell pkg-config --cflags raylib)
 LIBS = $(shell pkg-config --libs raylib) -lm

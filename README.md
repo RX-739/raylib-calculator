@@ -114,7 +114,7 @@ sudo ldconfig
 ```
 6. Verify the installation
 ```bash
-pkg-config --modverion raylib
+pkg-config --modversion raylib
 ```
 If a version number appears, Raylib is installed and discoverable
 
@@ -147,19 +147,21 @@ sudo ldconfig
 ```
 6. Verify the installation
 ```bash
-pkg-config --modverion raylib
+pkg-config --modversion raylib
 ```
 If a version number appears, Raylib is installed and discoverable
 
 
 ## Building and Running (For MacOS and Linux)
-1. Clone this repository 
+1. Enter this directory then clone this repository 
 ```bash
+cd ~/Documents/GitHub
+
 git clone https://github.com/RX-739/raylib-calculator.git
 ```
-And enter the directory:
+And then enter the project directory:
 ```bash
-cd raylib-calculator
+cd ~/Documents/GitHub/raylib-calculator
 ```
 
 2. Build and run
